@@ -1,0 +1,129 @@
+import React, { useState } from "react";
+
+export default function FashionBrand() {
+  const [page, setPage] = useState("home");
+  const [cart, setCart] = useState([]);
+  const [authPage, setAuthPage] = useState("login");
+
+  const products = {
+    Clothes: [{ id: 1, name: "T-Shirt", price: 999 }],
+    Bags: [{ id: 2, name: "Handbag", price: 2499 }],
+    Watches: [{ id: 3, name: "Smart Watch", price: 4999 }],
+    Jewelry: [{ id: 4, name: "Necklace", price: 1999 }],
+    Footwear: [{ id: 5, name: "Sneakers", price: 2999 }],
+  };
+
+  const addToCart = (item) => setCart([...cart, item]);
+  const removeFromCart = (id) => setCart(cart.filter((i) => i.id !== id));
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      {/* Navbar */}
+      <header className="flex justify-between items-center p-4 shadow bg-white sticky top-0">
+        <h1 className="text-2xl font-bold cursor-pointer" onClick={() => setPage("home")}>
+          FashionBrand
+        </h1>
+        <nav className="space-x-4">
+          <button onClick={() => setPage("shop")}>Shop</button>
+          <button onClick={() => setPage("cart")}>Cart ({cart.length})</button>
+          <button onClick={() => setPage("auth")}>Login/Signup</button>
+        </nav>
+      </header>
+
+      {/* Pages */}
+      {page === "home" && (
+        <section className="text-center py-20">
+          <h2 className="text-4xl font-bold">Welcome to FashionBrand</h2>
+          <p className="mt-4 text-lg">Trendy Clothes, Bags, Watches, Jewelry & Footwear</p>
+          <button
+            onClick={() => setPage("shop")}
+            className="mt-6 px-6 py-2 bg-black text-white rounded"
+          >
+            Shop Now
+          </button>
+        </section>
+      )}
+
+      {page === "shop" && (
+        <section className="p-6">
+          <h2 className="text-3xl font-bold mb-6">Shop by Category</h2>
+          {Object.keys(products).map((category) => (
+            <div key={category} className="mb-8">
+              <h3 className="text-2xl font-semibold mb-4">{category}</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {products[category].map((item) => (
+                  <div key={item.id} className="border rounded p-4 shadow bg-white">
+                    <h4 className="font-semibold">{item.name}</h4>
+                    <p>₹{item.price}</p>
+                    <button
+                      className="mt-2 px-4 py-1 bg-black text-white rounded"
+                      onClick={() => addToCart(item)}
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {page === "cart" && (
+        <section className="p-6">
+          <h2 className="text-3xl font-bold mb-6">Your Cart</h2>
+          {cart.length === 0 ? (
+            <p>No items in cart</p>
+          ) : (
+            <ul className="space-y-4">
+              {cart.map((item) => (
+                <li key={item.id} className="flex justify-between items-center border p-3 rounded bg-white">
+                  <span>{item.name} - ₹{item.price}</span>
+                  <button
+                    onClick={() => removeFromCart(item.id)}
+                    className="px-3 py-1 bg-red-500 text-white rounded"
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {page === "auth" && (
+        <section className="p-6 max-w-md mx-auto">
+          <h2 className="text-3xl font-bold mb-6">{authPage === "login" ? "Login" : "Signup"}</h2>
+          <form className="space-y-4">
+            {authPage === "signup" && (
+              <input type="text" placeholder="Full Name" className="w-full p-2 border rounded" />
+            )}
+            <input type="email" placeholder="Email" className="w-full p-2 border rounded" />
+            <input type="password" placeholder="Password" className="w-full p-2 border rounded" />
+            <button type="submit" className="w-full py-2 bg-black text-white rounded">
+              {authPage === "login" ? "Login" : "Signup"}
+            </button>
+          </form>
+          <p className="mt-4 text-center">
+            {authPage === "login" ? (
+              <>
+                Don’t have an account?{" "}
+                <button className="text-blue-600" onClick={() => setAuthPage("signup")}>
+                  Signup
+                </button>
+              </>
+            ) : (
+              <>
+                Already have an account?{" "}
+                <button className="text-blue-600" onClick={() => setAuthPage("login")}>
+                  Login
+                </button>
+              </>
+            )}
+          </p>
+        </section>
+      )}
+    </div>
+  );
+}
